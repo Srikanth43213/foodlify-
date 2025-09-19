@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foodify — Simple Food Delivery UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🍔 Foodify</div>
+
+    <div class="search-wrap">
+      <input id="searchInput" type="search" placeholder="Search restaurants or dishes..." autocomplete="off" />
+      <div id="suggestions" class="suggestions" aria-hidden="true"></div>
+    </div>
+
+    <div class="controls">
+      <select id="ratingFilter" title="Minimum rating">
+        <option value="0">Any rating</option>
+        <option value="3">3+</option>
+        <option value="4">4+</option>
+      </select>
+
+      <select id="sortBy" title="Sort by">
+        <option value="popular">Popular</option>
+        <option value="rating">Rating</option>
+        <option value="cost_asc">Cost: Low to High</option>
+        <option value="cost_desc">Cost: High to Low</option>
+      </select>
+
+      <button id="clearFilters" title="Clear filters">Clear</button>
+      <button id="cartBtn" class="cart-btn" title="Open cart">🛒 <span id="cartCount">0</span></button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="content">
+      <div id="restaurants" class="restaurants"></div>
+    </section>
+
+    <aside class="cart" id="cartPanel" aria-hidden="true">
+      <h3>Your Cart</h3>
+      <div id="cartList" class="cart-list"></div>
+      <div class="cart-summary">
+        <div>Subtotal: ₹<span id="subtotal">0</span></div>
+        <div>Delivery: ₹<span id="delivery">30</span></div>
+        <div class="total">Total: ₹<span id="total">0</span></div>
+        <button id="checkoutBtn" class="checkout">Proceed to Checkout</button>
+      </div>
+      <button id="closeCart" class="close-cart">Close</button>
+    </aside>
+  </main>
+
+  <!-- Checkout modal -->
+  <div id="checkoutModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <h2>Checkout</h2>
+      <form id="checkoutForm">
+        <label>Name<input name="name" required /></label>
+        <label>Phone<input name="phone" required pattern="\d{10}" /></label>
+        <label>Address<textarea name="address" required></textarea></label>
+        <div class="order-preview">
+          <h4>Order</h4>
+          <div id="orderPreview"></div>
+        </div>
+        <div class="modal-actions">
+          <button type="submit">Place Order</button>
+          <button type="button" id="cancelCheckout">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
